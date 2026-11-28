@@ -1,4 +1,5 @@
 # Sharp Eliashberg pairing bounds: replay supplement
+Research record: [Sharp Eliashberg pairing bounds for an energy-dependent density of states](https://supermatics.io/research/finiteband-ceiling).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
