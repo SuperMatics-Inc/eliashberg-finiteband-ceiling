@@ -16,3 +16,11 @@ With the toolchain in `replay/lean-toolchain`, `lake exe cache get` followed by 
 The replay code and Lean sources are licensed under Apache-2.0. The paper is distributed separately. The source snapshot is from manuscript commit `b12338aad5`.
 
 AI agents contributed proofs, certificates, code, Lean sources and manuscript drafts and edits under the author's direction and review.
+
+## How to cite
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24364879.svg)](https://doi.org/10.5281/zenodo.24364879)
+
+For citation, see the associated Zenodo records: [Sharp Eliashberg pairing bounds for an energy-dependent density of states](https://doi.org/10.5281/zenodo.24364879); [Supplement to Sharp Eliashberg pairing bounds for an energy-dependent density of states](https://doi.org/10.5281/zenodo.24364881).
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
