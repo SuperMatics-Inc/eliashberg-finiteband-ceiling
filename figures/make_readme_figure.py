@@ -1,3 +1,5 @@
+import os
+from math import pi, sqrt
 from pathlib import Path
 
 import matplotlib
@@ -10,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 BLUE = "#0072B2"
 ORANGE = "#E69F00"
 INK = "#24323D"
+SOURCE_DATE_EPOCH = "1795952141"
 
 plt.rcParams.update(
     {
@@ -26,8 +29,9 @@ plt.rcParams.update(
 
 
 def main() -> None:
+    # Round the self-consistent coefficient up to preserve the upper bound.
     coefficient_self_consistent = 0.18272625
-    coefficient_imaginary_only = 1 / (3.141592653589793 * 2**0.5)
+    coefficient_imaginary_only = 1 / (pi * sqrt(2))
     scale = [i * 250 / 500 for i in range(501)]
 
     fig, ax = plt.subplots(figsize=(7.5, 5.0), layout="constrained")
@@ -36,7 +40,7 @@ def main() -> None:
         [coefficient_self_consistent * value for value in scale],
         color=BLUE,
         linewidth=2.7,
-        label=r"Both normal equations: $C_\infty=0.18272625\ldots$",
+        label="Both normal equations: 0.18272625 (rounded up)",
     )
     ax.plot(
         scale,
@@ -55,7 +59,7 @@ def main() -> None:
     ax.text(
         0.98,
         0.06,
-        "Strict upper bounds, not measurements",
+        "Strict at positive scales. Not measurements.",
         transform=ax.transAxes,
         ha="right",
         va="bottom",
@@ -72,4 +76,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    os.environ["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
     main()

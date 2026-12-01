@@ -1,34 +1,57 @@
 # Readable revision
 
-Status: README-only. The repository and inspected paper bundle contain no manuscript LaTeX, so no manuscript text or PDF was rewritten. The paper remains the 14-page preprint linked from the repository.
+Status: README-only. The repository and the inspected paper bundle contain no manuscript LaTeX. No manuscript text or PDF was rewritten and no proofs were moved. Manuscript build, log, and page-layout checks do not apply.
 
 ## Changes
 
-- Added a plain-language summary and explicit scope paragraph at the top of `README.md`.
-- Added a results table covering Theorems 1 to 3, Corollary 4, their main hypotheses, and the open exact-Hamiltonian question.
-- Added the corresponding author email to the README summary.
-- Added `figures/finiteband-ceilings.png` (1200 by 800 pixels), its vector PDF, and `figures/make_readme_figure.py`. The plot uses only the exact bound formulas from the manuscript. It plots no data points and is not a measurement or onset prediction.
+- The README states the shared model assumptions, reports the strict ceilings and branch conditions, and points to the corresponding preprint sections and equations. Sharpness in the independent-weight relaxation is distinguished from sharpness within the original model.
+- The README defines both axes before the figure, identifies the origin as a limiting endpoint, and links the published records. The affiliation and disclosure are unchanged; the byline uses `davisrens@gmail.com`. `CITATION.cff` still describes the published software snapshot; there is no separate BUILD file.
+- The plot uses the preprint's Eqs. (1) to (5), (11), (20), and (23), not measured or replay data. The blue slope `0.18272625` is rounded up from the exact $C_\infty$; the orange slope is $1/(\pi\sqrt{2})$.
+- Run `python figures/make_readme_figure.py` to regenerate both exports. The generator pins `SOURCE_DATE_EPOCH=1795952141` (the `origin/main` snapshot timestamp used for comparison). The recorded exports use Matplotlib 3.11.2. No replay run is needed to generate the plot.
+- `MANIFEST.sha256` covers every other tracked file, using repository-relative paths and SHA-256 over the archived bytes. The manifest does not hash itself.
 
 ## Pages and PDF
 
-- Before: 14 pages in the external preprint; the clone had no manuscript PDF.
-- After: 14 pages in the same unmodified external preprint; no revised manuscript PDF was produced.
-- Final PDF: no revised PDF was produced. The unchanged public preprint bundle is `D:/dev/.cache/paperpipe/papers/doi_10.5281_zenodo.24364879/source/paper.pdf` (14 pages; SHA-256 `00c82582b3b0f7cded2002cb06b97888ba71ae1bc9e539bcd8918a2bf8419c11`).
+- Unchanged public preprint: [`finiteband-ceiling.pdf`](https://zenodo.org/records/24364879/files/finiteband-ceiling.pdf) (DOI [10.5281/zenodo.24364879](https://doi.org/10.5281/zenodo.24364879)), 14 pages before and after, 220,088 bytes, SHA-256 `00c82582b3b0f7cded2002cb06b97888ba71ae1bc9e539bcd8918a2bf8419c11`.
+- New figure PDF: `figures/finiteband-ceilings.pdf`, 1 page, 27,659 bytes, SHA-256 `438c54d3f4b7700d88b62929e4d3bbb29f4723a97c027664d58b2127f6744821`.
+- New README PNG: `figures/finiteband-ceilings.png`, 1200 × 800 pixels, 93,755 bytes, SHA-256 `8d4e4ca859e3b0ef992319e52338111218193e5a2fd3e891e41801c040ed61fe`.
 
 ## Verbatim check
 
-The origin repository has no manuscript TeX or PDF, so there are no theorem-like environments to compare and the statement-multiset check is not applicable. The source-presence command and output were:
+No manuscript theorem environments exist in either repository tree, so a manuscript statement diff is not applicable. The tracked Lean statements and all other replay files match `origin/main`, as do CI and citation metadata. The README disclosure matches `origin/main` byte for byte.
 
-```text
-git ls-tree -r --name-only origin/main | rg -i '\.(tex|pdf)$' || echo "No manuscript TeX or PDF in origin/main"
-No manuscript TeX or PDF in origin/main
+Checks (from the repository root before commit):
+
+```sh
+git -C . diff --exit-code origin/main -- replay/ .github/workflows/ci.yml CITATION.cff
+python - <<'PY'
+from pathlib import Path
+from subprocess import check_output
+
+original = check_output(['git', '-C', '.', 'show', 'origin/main:README.md'])
+revised = Path('README.md').read_bytes()
+
+def disclosure(text):
+    return [line for line in text.splitlines(keepends=True)
+            if line.startswith(b'AI agents contributed proofs,')]
+
+assert len(disclosure(original)) == 1 and disclosure(original) == disclosure(revised)
+print('README disclosure byte-identical to origin/main.')
+for ref in ('origin/main', 'HEAD'):
+    paths = check_output(['git', '-C', '.', 'ls-tree', '-r', '--name-only', ref]).decode().splitlines()
+    assert not [p for p in paths if p.lower().endswith('.tex')
+                or (p.lower().endswith('.pdf') and not p.startswith('figures/'))]
+print('No manuscript TeX or manuscript PDF in origin/main or HEAD.')
+PY
 ```
 
-The exact check command and output were:
+The Git diff exited 0 with no output. The Python check exited 0:
 
 ```text
-D:/dev/.cache/venvs/paperpipe/Scripts/python.exe -c "from pathlib import Path; print('NOT APPLICABLE: paper/main.tex is absent' if not Path('paper/main.tex').exists() else 'paper/main.tex present')"
-NOT APPLICABLE: paper/main.tex is absent
+README disclosure byte-identical to origin/main.
+No manuscript TeX or manuscript PDF in origin/main or HEAD.
 ```
 
-The acquired Zenodo preprint and repository README identify the model scope and source formulas used for the figure. No repository LaTeX source was available for a source-level comparison or build. A targeted `.tex` search for the title and DOI across `C:/dev/SuperMatics/science`, `D:/dev/scratch/papers-final`, `D:/dev/scratch/sci-release`, `D:/dev/scratch/release-v6-*`, and `C:/dev/wt` returned no matches; the paperpipe bundle also contains no LaTeX source.
+## Statement corrections
+
+None. The README now states the existing results and their hypotheses; no manuscript or Lean statement changed.
