@@ -5,6 +5,8 @@ Status: README-only. The repository and the inspected paper bundle contain no ma
 ## Changes
 
 - The README states the shared model assumptions, reports the strict ceilings and branch conditions, and points to the corresponding preprint sections and equations. Sharpness in the independent-weight relaxation is distinguished from sharpness within the original model.
+- The overview and Theorem 1 row distinguish existence of the full centered branch under the even-DOS and real-integral conditions from uniqueness of the imaginary widths at a fixed center. Neither conclusion establishes existence or uniqueness of a normal branch in general.
+- The Corollary 4 row specifies the full-line operator $V=\Lambda^*\mu^*\Lambda$ and its same-branch, pairing-only conditions. It cites §V, Eq. (29); Eqs. (30) and (31) concern the different case of dynamical screening.
 - The README defines both axes before the figure, identifies the origin as a limiting endpoint, and links the published records. The affiliation and disclosure are unchanged; the byline uses `davisrens@gmail.com`. `CITATION.cff` still describes the published software snapshot; there is no separate BUILD file.
 - The plot uses the preprint's Eqs. (1) to (5), (11), (20), and (23), not measured or replay data. The blue slope `0.18272625` is rounded up from the exact $C_\infty$; the orange slope is $1/(\pi\sqrt{2})$.
 - Run `python figures/make_readme_figure.py` to regenerate both exports. The generator pins `SOURCE_DATE_EPOCH=1795952141` (the `origin/main` snapshot timestamp used for comparison). The recorded exports use Matplotlib 3.11.2. No replay run is needed to generate the plot.
