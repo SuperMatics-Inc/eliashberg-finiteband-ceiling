@@ -8,7 +8,7 @@ Corresponding author: Davis Rens, davisrens@gmail.com.
 
 ![Two strict upper bounds on linear onset as a function of the normalized phonon scale](figures/finiteband-ceilings.png)
 
-**Figure 1.** The blue line is the self-consistent bound from Theorem 3, with coefficient $C_\infty=\sqrt{g(2)}/(2\pi)\approx0.18272625$. The orange line is the bound from Theorem 2, with coefficient $1/(\pi\sqrt{2})\approx0.22507908$. Here $N_{\max}$ is the essential supremum of the density of states, $J=M/N_{\rm ref}$ is the normalized phonon second moment, and $g(2)$ is the top eigenvalue of the scalar soft-kernel operator. The lines are strict upper bounds, not measurements or onset predictions. Source: the model definitions and bound formulas in Eqs. (1) to (5) and (23) of the manuscript; no data points are plotted.
+**Figure 1.** The blue line is the self-consistent bound from Theorem 3, with coefficient $C_\infty=\sqrt{g(2)}/(2\pi)\approx0.18272625$. The orange line is the bound from Theorem 2, with coefficient $1/(\pi\sqrt{2})\approx0.22507908$. Here $N_{\max}$ is the essential supremum of the density of states, $J=M/N_{\rm ref}$ is the normalized phonon second moment, and $g(2)$ is the top eigenvalue of the scalar soft-kernel operator. The lines are strict upper bounds, not measurements or onset predictions. Source: the model definitions and bound formulas in Eqs. (1) to (5), (11), (20), and (23) of the manuscript; no data points are plotted.
 
 | Main result | Hypotheses and qualifier | Status |
 |---|---|---|
